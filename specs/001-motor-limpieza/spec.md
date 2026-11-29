@@ -19,9 +19,9 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
   repetido para no contar dos veces lo mismo.
 - HU-3. Como usuario, quiero descargar el resultado con un nombre nuevo para no
   perder el archivo original.
-- HU-4. Como usuario, quiero que el archivo limpio se abra bien en Excel
-  (acentos, saltos de línea y separador correctos) para no tener que arreglarlo
-  a mano después.
+- HU-4. Como usuario, quiero que el archivo limpio conserve la codificación
+  (BOM), los saltos de línea y el separador del original para que se abra igual
+  que el original en Excel.
 
 ## Definiciones
 - **Registro**: una fila de datos, sin contar la fila de encabezados.
@@ -34,7 +34,7 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
 
 ## Requisitos funcionales
 - RF-1: EL SISTEMA quita los espacios en blanco del principio y del final de
-  cada celda.
+  cada celda, incluidas las de la fila de encabezados.
 - RF-2: EL SISTEMA conserva sin cambios los espacios internos de cada celda.
 - RF-3: EL SISTEMA mantiene la fila de encabezados separada de los registros:
   nunca la elimina y conserva su orden.
@@ -42,7 +42,8 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
   primera aparición y descarta las demás.
 - RF-5: EL SISTEMA conserva el orden original de los registros que no se
   descartan.
-- RF-6: EL SISTEMA ignora las líneas totalmente vacías y no las convierte en
+- RF-6: EL SISTEMA ignora las líneas totalmente vacías, entendidas como líneas
+  sin ningún carácter aparte del salto de línea, y no las convierte en
   registros.
 - RF-7: EL SISTEMA conserva el separador de columnas del archivo original.
 - RF-8: CUANDO el archivo original usa CRLF, EL SISTEMA exporta con CRLF; CUANDO
@@ -54,19 +55,19 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
 - RF-11: EL SISTEMA nunca sobrescribe el archivo original.
 - RF-12: EL SISTEMA conserva cada registro con su número de columnas tal como
   viene: no rellena con celdas vacías ni recorta columnas sobrantes.
-- RF-13: SI el archivo tiene comillas sin cerrar, ENTONCES EL SISTEMA no lo
-  limpia y explica el error al usuario.
+- RF-13: SI el archivo tiene comillas sin cerrar, ENTONCES EL SISTEMA no genera
+  ningún archivo limpio, muestra un mensaje en inglés que indica que el archivo
+  tiene comillas sin cerrar y que no se ha modificado nada, y deja el original
+  intacto.
+- RF-14: CUANDO el nombre del original ya termina en `_cleaned`, EL SISTEMA
+  añade igualmente el sufijo (por ejemplo `datos_cleaned_cleaned.csv`).
 
 ## Requisitos no funcionales
 - RNF-1: El archivo del usuario no sale del navegador en ningún momento.
 - RNF-2: La limpieza no altera comas, comillas ni saltos de línea del contenido.
-- RNF-3: Un archivo de hasta 10 MB se limpia sin bloquear la interfaz de forma
-  perceptible.
-- RNF-4: SI el archivo supera los 10 MB, ENTONCES EL SISTEMA avisa y no lo
-  procesa.
-- RNF-5: La lógica de limpieza es independiente de la interfaz y se prueba con
+- RNF-3: La lógica de limpieza es independiente de la interfaz y se prueba con
   tests automáticos.
-- RNF-6: La interfaz y los mensajes están en inglés; la documentación, en
+- RNF-4: La interfaz y los mensajes están en inglés; la documentación, en
   español.
 
 ## Casos límite
@@ -83,29 +84,30 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
   recortar.
 - BOM: se quita del primer encabezado al leer y se decide al exportar según el
   original.
-- Archivo de más de 10 MB: se rechaza con aviso.
+- Archivo sin saltos de línea o con saltos mezclados: se exporta con LF.
+- Los registros "a,b" y "a,b," son distintos (tienen distinto número de columnas)
+  y no son duplicados.
+- Una fila formada solo por separadores (por ejemplo ",,") NO es una línea
+  vacía: es un registro y puede ser duplicado.
 - Todos los registros son duplicados entre sí: se conserva uno.
 
 ## Fuera de alcance
 - Detección y reparación de codificaciones no UTF-8 (se decide en otra spec).
-- Mojibake (texto ya dañado dentro del archivo, "CafÃ©"): no se repara.
+- Mojibake (texto ya dañado dentro del archivo, "CafÃ©"): no se repara ni se
+  avisa; el aviso se decide en la spec de codificación.
 - Informe de reparaciones, Pro, pagos, login, base de datos y backend.
 - Validar emails, fechas u otros formatos.
 - Limpieza por columna o configuración de reglas por el usuario.
 
 ## Criterios de finalización
-- Los requisitos funcionales RF-1 a RF-13 están cubiertos por tests automáticos
+- Los requisitos funcionales RF-1 a RF-14 están cubiertos por tests automáticos
   en verde.
 - Un CSV de prueba con duplicados, espacios sobrantes y BOM se limpia y se
   descarga con el nombre esperado, sin modificar el original.
 - La spec está aprobada por el usuario.
 
 ## Dudas abiertas
-- [NECESITA ACLARACIÓN] ¿El trim de bordes se aplica también a la fila de
-  encabezados o los encabezados se dejan exactamente como vienen?
-- [NECESITA ACLARACIÓN] Mojibake (nota 1 de `notas/problemas-csv.md`): ¿avisar
-  al usuario o no hacer nada?
 - [NECESITA ACLARACIÓN] ¿La interfaz debe mostrar cuántos duplicados se han
   eliminado y cuántas celdas se han recortado?
-- [NECESITA ACLARACIÓN] ¿Qué hacer si el nombre ya incluye el sufijo
-  `_cleaned.csv`?
+- [NECESITA ACLARACIÓN] ¿Hace falta un límite de tamaño de archivo? La cifra
+  debe medirse en el móvil antes de fijarla.
