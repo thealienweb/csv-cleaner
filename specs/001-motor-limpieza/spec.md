@@ -31,6 +31,9 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
   internos NO son duplicados.
 - **Primera aparición**: el registro duplicado que se conserva es el que aparece
   antes en el archivo original.
+- **Celda recortada**: celda cuyo texto cambia al aplicar RF-1, incluidas las de
+  la fila de encabezados. Una celda formada solo por espacios que queda vacía
+  cuenta; una celda que no cambia no cuenta.
 
 ## Requisitos funcionales
 - RF-1: EL SISTEMA quita del principio y del final de cada celda los espacios
@@ -74,6 +77,10 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
 - RF-15: SI el archivo está vacío (0 bytes o solo contiene BOM), ENTONCES EL
   SISTEMA muestra un mensaje en inglés indicando que el archivo está vacío y no
   genera archivo descargable.
+- RF-16: CUANDO la limpieza termina correctamente, EL SISTEMA muestra en la
+  pantalla de resultados cuatro números: registros antes de limpiar, registros
+  después de limpiar, duplicados eliminados y celdas recortadas. Los registros
+  después son siempre los registros antes menos los duplicados eliminados.
 
 ## Requisitos no funcionales
 - RNF-1: El archivo del usuario no sale del navegador en ningún momento.
@@ -104,6 +111,8 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
 - Una fila formada solo por separadores (por ejemplo ",,") NO es una línea
   vacía: es un registro y puede ser duplicado.
 - Todos los registros son duplicados entre sí: se conserva uno.
+- Archivo sin duplicados ni espacios sobrantes: los contadores de duplicados
+  eliminados y de celdas recortadas muestran 0.
 
 ## Fuera de alcance
 - Detección y reparación de codificaciones no UTF-8 (se decide en otra spec).
@@ -118,13 +127,15 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
   del motor de limpieza.
 
 ## Criterios de finalización
-- Los requisitos funcionales RF-1 a RF-15 están cubiertos por tests automáticos
+- Los requisitos funcionales RF-1 a RF-16 están cubiertos por tests automáticos
   en verde, y comprobación manual de que no se envían datos fuera del navegador
   al limpiar.
 - Un CSV de prueba con duplicados, espacios sobrantes y BOM se limpia y se
   descarga con el nombre esperado, sin modificar el original.
+- Con un CSV de prueba de resultado conocido, los cuatro números de la pantalla
+  de resultados coinciden con lo esperado (no son los números de ejemplo
+  escritos en el HTML).
 - La spec está aprobada por el usuario.
 
 ## Dudas abiertas
-- [NECESITA ACLARACIÓN] ¿La interfaz debe mostrar cuántos duplicados se han
-  eliminado y cuántas celdas se han recortado?
+- Ninguna por ahora.
