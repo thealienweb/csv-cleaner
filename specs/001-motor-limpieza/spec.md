@@ -1,5 +1,5 @@
 # Spec 001 — Motor de limpieza del CSV
-Estado: borrador
+Estado: aprobada
 
 ## Contexto y objetivo
 El usuario ya puede cargar un CSV y ver una vista previa, pero el archivo sale
