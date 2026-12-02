@@ -85,8 +85,8 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
 
 ## Casos límite
 - Archivo vacío (0 bytes o solo BOM): ver RF-15. Archivo con solo encabezados:
-  se exporta con los encabezados, sin cambios salvo RF-1 y la eliminación del
-  BOM leído.
+  se exporta con los encabezados, sin cambios salvo RF-1; el BOM se decide según
+  RF-9.
 - Comillas sin cerrar: no se genera archivo y se muestra el mensaje de RF-13;
   no se limpia nada.
 - Una celda formada solo por espacios queda vacía.
@@ -114,6 +114,8 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
 - Informe de reparaciones, Pro, pagos, login, base de datos y backend.
 - Validar emails, fechas u otros formatos.
 - Limpieza por columna o configuración de reglas por el usuario.
+- Límite de tamaño de archivo: ya está implementado en el parser y no forma parte
+  del motor de limpieza.
 
 ## Criterios de finalización
 - Los requisitos funcionales RF-1 a RF-15 están cubiertos por tests automáticos
@@ -126,5 +128,3 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
 ## Dudas abiertas
 - [NECESITA ACLARACIÓN] ¿La interfaz debe mostrar cuántos duplicados se han
   eliminado y cuántas celdas se han recortado?
-- [NECESITA ACLARACIÓN] ¿Hace falta un límite de tamaño de archivo? La cifra
-  debe medirse en el móvil antes de fijarla.
