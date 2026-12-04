@@ -1,5 +1,5 @@
 # Spec 001 — Motor de limpieza del CSV
-Estado: borrador
+Estado: aprobada
 
 ## Contexto y objetivo
 El usuario ya puede cargar un CSV y ver una vista previa, pero el archivo sale
@@ -74,13 +74,20 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
   condición, no se aplica ningún otro.
 - RF-14: CUANDO el nombre del original ya termina en `_cleaned`, EL SISTEMA
   añade igualmente el sufijo (por ejemplo `datos_cleaned_cleaned.csv`).
-- RF-15: SI el archivo está vacío (0 bytes o solo contiene BOM), ENTONCES EL
-  SISTEMA muestra un mensaje en inglés indicando que el archivo está vacío y no
-  genera archivo descargable.
+- RF-15: SI el archivo está vacío (0 bytes, solo BOM o solo saltos de línea),
+  ENTONCES EL SISTEMA muestra un mensaje en inglés indicando que el archivo
+  está vacío y no genera archivo descargable.
 - RF-16: CUANDO la limpieza termina correctamente, EL SISTEMA muestra en la
   pantalla de resultados cuatro números: registros antes de limpiar, registros
   después de limpiar, duplicados eliminados y celdas recortadas. Los registros
   después son siempre los registros antes menos los duplicados eliminados.
+- RF-17: EL SISTEMA reconoce como fin de registro tanto CRLF como LF, aunque el
+  archivo mezcle ambos, y nunca une dos registros en uno por culpa de un salto
+  distinto. Los saltos dentro de un campo entre comillas siguen siendo
+  contenido (RF-6).
+- RF-18: CUANDO el original termina en salto de línea, EL SISTEMA exporta
+  terminando en el salto que decide RF-8. CUANDO el original no termina en salto
+  de línea, EL SISTEMA exporta sin salto final.
 
 ## Requisitos no funcionales
 - RNF-1: El archivo del usuario no sale del navegador en ningún momento.
@@ -91,9 +98,9 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
   español.
 
 ## Casos límite
-- Archivo vacío (0 bytes o solo BOM): ver RF-15. Archivo con solo encabezados:
-  se exporta con los encabezados, sin cambios salvo RF-1; el BOM se decide según
-  RF-9.
+- Archivo vacío (0 bytes, solo BOM o solo saltos de línea): ver RF-15. Archivo
+  con solo encabezados: se exporta con los encabezados, sin cambios salvo RF-1;
+  el BOM se decide según RF-9.
 - Comillas sin cerrar: no se genera archivo y se muestra el mensaje de RF-13;
   no se limpia nada.
 - Una celda formada solo por espacios queda vacía.
@@ -125,9 +132,11 @@ original. La prioridad es la integridad del archivo por encima de la comodidad.
 - Limpieza por columna o configuración de reglas por el usuario.
 - Límite de tamaño de archivo: ya está implementado en el parser y no forma parte
   del motor de limpieza.
+- Retorno de carro suelto (`\r` sin `\n`, típico de archivos muy antiguos) como
+  fin de línea: en esta versión no se trata como salto de línea.
 
 ## Criterios de finalización
-- Los requisitos funcionales RF-1 a RF-16 están cubiertos por tests automáticos
+- Los requisitos funcionales RF-1 a RF-18 están cubiertos por tests automáticos
   en verde, y comprobación manual de que no se envían datos fuera del navegador
   al limpiar.
 - Un CSV de prueba con duplicados, espacios sobrantes y BOM se limpia y se

@@ -43,8 +43,8 @@ Estado: aprobado. Spec: specs/001-motor-limpieza/spec.md (aprobada).
 ## 3. Pseudocódigo
 Leer: `parseCsvFile` mantiene el límite de 10 MB, lee `file.arrayBuffer()`,
 llama a `decodificarBytes` y después a `parsearTexto`.
-`parsearTexto`: `hasBom = tieneBom(texto)`; si es true, se quita ese primer
-carácter ANTES de leer; si tras quitarlo no queda texto: RF-15.
+`parsearTexto`: `hasBom = tieneBom(texto)`; si es true, se quita el BOM ANTES
+de leer; si no queda texto o solo hay saltos de línea (`\r` y `\n`): RF-15.
 `newline = detectarSalto(texto)`; `endsWithNewline = terminaEnSalto(texto)`;
 `texto = normalizarSaltos(texto)`; después se llama a `Papa.parse`.
 Recorrido de `escanearSaltos`: cada `"` cambia el estado; `""` lo deja igual;
@@ -89,7 +89,8 @@ es true, se añade ese salto al final; BOM solo si `hasBom` es true.
   suelen quitar el BOM (INFERENCIA no verificada).
 - Salto final y BOM añadidos a mano: `unparse` no los pone (RF-9, RF-18).
 - "Registros antes" no cuenta las líneas vacías (RF-6 y definición de Registro).
-- RF-15: el mismo mensaje "This file is empty." sirve para 0 bytes y solo BOM.
+- RF-15: el mismo mensaje "This file is empty." sirve para 0 bytes, solo BOM y
+  solo saltos de línea.
 - RF-13: la prioridad vive en `parsearTexto`; si devuelve `errors` no se llama
   a `limpiar`.
 - Descarga con `Blob` + `createObjectURL`: compatible con RNF-1.
@@ -111,6 +112,7 @@ empieza por BOM y `tieneBom` da true. Otro test comprueba que `Papa.parse`
 con texto devuelve datos y errores sin `encoding`, `complete` ni `error`.
 Manual: descargar un CSV que empezaba por BOM y mirar sus 3 primeros bytes con
 `head -c 3 archivo.csv | od -c`; esperado `357 273 277` (RF-9).
+Un test comprueba que el texto `\r\n\r\n` da el error de RF-15.
 La descarga y los mensajes se comprueban a mano en el móvil.
 
 ## 7. Cobertura de RF
@@ -130,14 +132,12 @@ La descarga y los mensajes se comprueban a mano en el móvil.
 | RF-12 | `limpiar` (sin rellenar) | node --test |
 | RF-13 | `parsearTexto` (MissingQuotes) | node --test y mano |
 | RF-14 | `nombreExportado` | node --test |
-| RF-15 | `parsearTexto` (0 bytes o solo BOM) | node --test y mano |
+| RF-15 | `parsearTexto` (0 bytes, BOM o solo saltos) | node --test y mano |
 | RF-16 | `limpiar` + `state-results` | node --test y mano |
 | RF-17 | `normalizarSaltos` + `parsearTexto` | node --test |
 | RF-18 | `terminaEnSalto` + `textoExportado` | node --test |
 
 ## 8. Riesgos
-- Un archivo formado solo por saltos de línea no está cubierto por la spec:
-  pendiente de /sdd-change antes de implementar RF-15.
 - El parser actual no cumple RF-17 hasta que se implemente `normalizarSaltos`.
 - Los archivos de `tests/` son nuevos: se autorizan al aprobar este plan.
 - Suposición a verificar con un test: Papa Parse conserva un CRLF dentro de
