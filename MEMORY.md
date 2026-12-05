@@ -2,27 +2,37 @@
 Memoria del proyecto entre sesiones. Máximo ~50 líneas.
 
 ## Estado actual
-- Fase 4 completa: Papa Parse 5.7.1 local, parser.js, vista previa de 5 filas, errores y botón "Try again" en app.js; probado en el móvil con 9 CSV.
-- Siguen vacíos: cleaner.js, exporter.js y README.md. state-selected ya no está en el flujo.
-- Modelos: ERNIE escribe código; Ling planifica y revisa (provisional).
+- Fase 5 completa: SDD instalado (skill sdd y 8 comandos /sdd-*); spec 001
+  aprobada (RF-1 a RF-18), plan aprobado y tasks aprobadas (10 tareas), todo
+  en GitHub.
+- El motor de limpieza aún no está implementado: js/parser.js actual pasa el
+  File a Papa.parse y no cumple RF-17; js/cleaner.js y js/exporter.js están
+  vacíos.
 
 ## Decisiones (y por qué)
-- Duplicados con Set + huella: un archivo de 40.000 registros tardó 152 ms así, frente a 10.090 ms comparando contra todos los anteriores.
-- Sin backend: los archivos del usuario nunca salen de su navegador.
-- Papa Parse local, no CDN: funciona sin internet y sin depender de terceros.
-- Límite de 10 MB (constante MAX_FILE_SIZE_MB): leer más exige trocear o usar worker; ampliable en una versión pro.
-- Las líneas totalmente vacías se ignoran y el archivo limpio conservará el separador original.
-- Al elegir un archivo se pasa directo a la vista previa, sin state-selected.
-- Las comillas sin cerrar (MissingQuotes) bloquean el archivo: limpiar datos mal leídos rompería la integridad.
+- Se conservan BOM, separador y saltos de línea del original (RF-7, 8, 9, 18);
+  si los saltos están mezclados se exporta con LF.
+- Los saltos mezclados se normalizan fuera de comillas antes de leer: Papa
+  Parse solo reconoce un tipo de salto.
+- Duplicados con Set y huella (JSON.stringify de la fila), no un hash, para no
+  borrar filas distintas.
+- escapeFormulae en false, para no alterar datos.
+- El archivo se lee en bytes con TextDecoder (ignoreBOM) para no perder el BOM
+  (inferencia a verificar con test).
+- Un archivo de solo saltos de línea cuenta como vacío (RF-15).
+- Tests con node --test cargando los archivos del navegador con eval (plan B:
+  vm); funciones declaradas con `function nombre()`.
 
 ## Aprendizajes y errores a evitar
-- El resumen final de un agente puede describir un método distinto al de su código: verificar siempre el código.
-- Ejecutar node --check tras cada edición de Pi: detectó un "(" sobrante que rompía app.js.
-- Sin la opción header, Papa Parse no avisa de filas con distinto número de columnas.
-- Entrar en ~/projects/csv-cleaner antes de descargar o crear archivos.
+- Un commit dejó spec.md en una versión antigua: revisar git status --short y
+  el diff antes de cada commit.
+- Los informes de Pi son resúmenes: verificar con git diff o grep.
+- Observado: Papa Parse solo reconoce un tipo de salto, unparse no añade salto
+  final ni BOM y su newline por defecto es \r\n.
+- ERNIE puede dar error 429 (límite compartido): esperar y comprobar si el
+  archivo cambió antes de repetir.
 
 ## Próximos pasos
-- Fase 5: instalar SDD y redactar specs/001 del motor de limpieza.
-- Después: exportación, integración (quitar el hash temporal y conectar botones) y GitHub Pages.
-- Por decidir: codificación no UTF-8, BOM al exportar para Excel y botones de la vista previa.
-- Investigación sin aprobar: notas/plan-motor-limpieza.md.
+- Fase 6: implementar T1 a T10 de specs/001-motor-limpieza/tasks.md, una por
+  una, con tests primero.
+- Buscar un reemplazo gratuito para el modelo retirado (Ling).
