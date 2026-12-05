@@ -1,7 +1,7 @@
 # Tareas 001 — Motor de limpieza del CSV
 Estado: aprobado. Spec y plan aprobados.
 
-- [ ] **T1. Carga de tests y trimCell.** RF-1, RF-2
+- [x] **T1. Carga de tests y trimCell.** RF-1, RF-2
   - Archivos: tests/cleaner.test.js, js/cleaner.js.
   - Hecho cuando: `node --test` en verde con el test mínimo que carga
     `js/cleaner.js` con `fs.readFileSync` + `eval` y con los tests de
