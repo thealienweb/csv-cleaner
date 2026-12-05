@@ -124,7 +124,7 @@ La descarga y los mensajes se comprueban a mano en el móvil.
 | RF-4 | `limpiar` + `Set` | node --test |
 | RF-5 | `limpiar` (orden intacto) | node --test |
 | RF-6 | `parsearTexto` (`skipEmptyLines`) | node --test |
-| RF-7 | `parsearTexto` (`delimiter`) | node --test |
+| RF-7 | `parsearTexto` + `textoExportado` | node --test |
 | RF-8 | `detectarSalto` + `normalizarSaltos` + `textoExportado` | node --test |
 | RF-9 | `tieneBom`+`decodificarBytes`+`textoExportado` | node --test y mano |
 | RF-10 | `nombreExportado` | node --test |
