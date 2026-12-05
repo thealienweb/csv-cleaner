@@ -5,9 +5,9 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas.
 - Fase 5 completa: SDD instalado (skill sdd y 8 comandos /sdd-*); spec 001
   aprobada (RF-1 a RF-18), plan aprobado y tasks aprobadas (10 tareas), todo
   en GitHub.
-- El motor de limpieza está empezado: T1 hecha (tests/cleaner.test.js creado y
-  `trimCell` en js/cleaner.js); js/exporter.js sigue vacío y js/parser.js
-  actual pasa el File a Papa.parse y no cumple RF-17.
+- El motor de limpieza está empezado: T1 y T2 hechas (tests/cleaner.test.js
+  creado, `trimCell` y `limpiar` en js/cleaner.js); js/exporter.js sigue vacío
+  y js/parser.js actual pasa el File a Papa.parse y no cumple RF-17.
 
 ## Decisiones (y por qué)
 - Se conservan BOM, separador y saltos de línea del original (RF-7, 8, 9, 18);
@@ -26,6 +26,8 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas.
 - Cargar los archivos del navegador con `eval` en el nivel superior del test
   funciona: deja las funciones globales visibles (comprobado en T1, ya no es
   una inferencia). Plan B si falla: `vm`; funciones con `function nombre()`.
+- `recortadas` cuenta también las celdas de filas que luego se descartan por
+  duplicadas, y `limpiar` no modifica los arrays recibidos.
 
 ## Aprendizajes y errores a evitar
 - Un commit dejó spec.md en una versión antigua: revisar git status --short y
@@ -37,6 +39,6 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas.
   archivo cambió antes de repetir.
 
 ## Próximos pasos
-- Fase 6: implementar T2 a T10 de specs/001-motor-limpieza/tasks.md, una por
-  una, con tests primero (T1 hecha).
+- Fase 6: implementar T3 a T10 de specs/001-motor-limpieza/tasks.md, una por
+  una, con tests primero (T1 y T2 hechas).
 - Buscar un reemplazo gratuito para el modelo retirado (Ling).

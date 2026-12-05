@@ -7,7 +7,7 @@ Estado: aprobado. Spec y plan aprobados.
     `js/cleaner.js` con `fs.readFileSync` + `eval` y con los tests de
     `trimCell` (bordes sí, espacios internos no); `node --check js/cleaner.js`
     sin errores.
-- [ ] **T2. limpiar.** RF-3, RF-4, RF-5, RF-12, RF-16
+- [x] **T2. limpiar.** RF-3, RF-4, RF-5, RF-12, RF-16
   - Archivos: tests/cleaner.test.js, js/cleaner.js.
   - Hecho cuando: `node --test` en verde con tests que comprueban encabezados
     aparte y en orden, primera aparición conservada, filas con distinto número
