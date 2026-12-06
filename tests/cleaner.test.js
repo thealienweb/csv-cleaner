@@ -259,3 +259,32 @@ test("normalizarSaltos keeps the inner CRLF when there is an escaped quote", fun
 test("escanearSaltos does not count the break inside quotes", function () {
   assert.deepStrictEqual(escanearSaltos("\"a\nb\"\nc"), [{ posicion: 5, tipo: "LF" }]);
 });
+
+test("tieneBom detects the BOM at the beginning of the text", function () {
+  assert.strictEqual(tieneBom("\uFEFFa,b"), true);
+  assert.strictEqual(tieneBom("a,b"), false);
+  assert.strictEqual(tieneBom(""), false);
+  assert.strictEqual(tieneBom("a\uFEFFb"), false);
+});
+
+test("terminaEnSalto detects a final line break", function () {
+  assert.strictEqual(terminaEnSalto("a,b\n"), true);
+  assert.strictEqual(terminaEnSalto("a,b\r\n"), true);
+  assert.strictEqual(terminaEnSalto("a,b"), false);
+  assert.strictEqual(terminaEnSalto(""), false);
+  assert.strictEqual(terminaEnSalto("a,b\r"), false);
+});
+
+test("decodificarBytes keeps the BOM as the first character", function () {
+  const texto = decodificarBytes(new Uint8Array([0xEF, 0xBB, 0xBF, 0x61, 0x2C, 0x62]));
+
+  assert.strictEqual(texto, "\uFEFFa,b");
+  assert.strictEqual(tieneBom(texto), true);
+});
+
+test("decodificarBytes decodes UTF-8 without adding a BOM", function () {
+  const texto = decodificarBytes(new Uint8Array([0x61, 0x2C, 0xC3, 0xA9]));
+
+  assert.strictEqual(texto, "a,\u00e9");
+  assert.strictEqual(tieneBom(texto), false);
+});

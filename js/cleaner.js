@@ -161,3 +161,20 @@ function normalizarSaltos(texto) {
 
   return resultado + texto.slice(anterior);
 }
+
+
+// True when the text starts with the BOM character (RF-9).
+function tieneBom(texto) {
+  return texto.charCodeAt(0) === 0xFEFF;
+}
+
+// True when the text ends with a line break, CRLF included (RF-18).
+// A lone \r is not a line break, so it returns false.
+function terminaEnSalto(texto) {
+  return texto.endsWith("\n");
+}
+
+// Decode UTF-8 bytes keeping a possible BOM as the first character (RF-9).
+function decodificarBytes(bytes) {
+  return new TextDecoder("utf-8", { ignoreBOM: true }).decode(bytes);
+}

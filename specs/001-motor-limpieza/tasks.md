@@ -18,7 +18,7 @@ Estado: aprobado. Spec y plan aprobados.
   - Hecho cuando: `node --test` en verde con tests de `escanearSaltos`,
     `detectarSalto` (none, CRLF, LF, mixed) y `normalizarSaltos`, con saltos
     dentro de comillas y `""`; `node --check js/cleaner.js` sin errores.
-- [ ] **T4. BOM y salto final.** RF-9, RF-18
+- [x] **T4. BOM y salto final.** RF-9, RF-18
   - Archivos: tests/cleaner.test.js, js/cleaner.js.
   - Hecho cuando: `node --test` en verde con tests de `tieneBom`,
     `terminaEnSalto` y `decodificarBytes` (bytes EF BB BF más "a,b" empiezan
