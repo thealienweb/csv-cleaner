@@ -67,3 +67,97 @@ function limpiar(headers, rows) {
     despues: antes - duplicados,
   };
 }
+
+
+// List the line breaks that are OUTSIDE quotes: {posicion, tipo} with the
+// position of the \r for CRLF and "CRLF" or "LF" as type (RF-8, RF-17).
+// Every " switches inside/outside; "" switches twice and changes nothing.
+// A lone \r is content, not a line break, so it is ignored.
+function escanearSaltos(texto) {
+  const saltos = [];
+  let dentroDeComillas = false;
+  let i = 0;
+
+  while (i < texto.length) {
+    const caracter = texto[i];
+
+    if (caracter === '"') {
+      if (dentroDeComillas && texto[i + 1] === '"') {
+        i = i + 2;
+        continue;
+      }
+
+      dentroDeComillas = !dentroDeComillas;
+      i = i + 1;
+      continue;
+    }
+
+    if (!dentroDeComillas && caracter === "\r" && texto[i + 1] === "\n") {
+      saltos.push({ posicion: i, tipo: "CRLF" });
+      i = i + 2;
+      continue;
+    }
+
+    if (!dentroDeComillas && caracter === "\n") {
+      saltos.push({ posicion: i, tipo: "LF" });
+    }
+
+    i = i + 1;
+  }
+
+  return saltos;
+}
+
+// One single value for the whole text: "none", "CRLF", "LF" or "mixed".
+function detectarSalto(texto) {
+  const saltos = escanearSaltos(texto);
+  let hayCrlf = false;
+  let hayLf = false;
+
+  saltos.forEach(function (salto) {
+    if (salto.tipo === "CRLF") {
+      hayCrlf = true;
+    } else {
+      hayLf = true;
+    }
+  });
+
+  if (hayCrlf && hayLf) {
+    return "mixed";
+  }
+
+  if (hayCrlf) {
+    return "CRLF";
+  }
+
+  if (hayLf) {
+    return "LF";
+  }
+
+  return "none";
+}
+
+// Turn the CRLF outside quotes into LF. Breaks inside quotes never change.
+function normalizarSaltos(texto) {
+  const saltos = escanearSaltos(texto);
+
+  if (saltos.length === 0) {
+    return texto;
+  }
+
+  let resultado = "";
+  let anterior = 0;
+
+  saltos.forEach(function (salto) {
+    resultado = resultado + texto.slice(anterior, salto.posicion);
+
+    if (salto.tipo === "CRLF") {
+      resultado = resultado + "\n";
+      anterior = salto.posicion + 2;
+    } else {
+      anterior = salto.posicion;
+    }
+  });
+
+  return resultado + texto.slice(anterior);
+}

@@ -13,7 +13,7 @@ Estado: aprobado. Spec y plan aprobados.
     aparte y en orden, primera aparición conservada, filas con distinto número
     de columnas intactas, `antes` = filas recibidas, `despues` = `antes` -
     `duplicados` y `recortadas`; `node --check js/cleaner.js` sin errores.
-- [ ] **T3. Saltos de línea.** RF-8, RF-17
+- [x] **T3. Saltos de línea.** RF-8, RF-17
   - Archivos: tests/cleaner.test.js, js/cleaner.js.
   - Hecho cuando: `node --test` en verde con tests de `escanearSaltos`,
     `detectarSalto` (none, CRLF, LF, mixed) y `normalizarSaltos`, con saltos

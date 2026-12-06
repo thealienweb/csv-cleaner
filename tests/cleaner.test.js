@@ -197,3 +197,65 @@ test("limpiar counts trimmed cells of rows discarded as duplicates", function ()
   assert.strictEqual(result.antes, 2);
   assert.strictEqual(result.despues, 1);
 });
+
+test("detectarSalto returns none when there are no line breaks", function () {
+  assert.strictEqual(detectarSalto("a,b"), "none");
+});
+
+test("detectarSalto returns CRLF when every break is CRLF", function () {
+  assert.strictEqual(detectarSalto("a\r\nb\r\n"), "CRLF");
+});
+
+test("detectarSalto returns LF when every break is LF", function () {
+  assert.strictEqual(detectarSalto("a\nb\n"), "LF");
+});
+
+test("detectarSalto returns mixed when both kinds appear", function () {
+  assert.strictEqual(detectarSalto("a\r\nb\nc"), "mixed");
+});
+
+test("detectarSalto ignores line breaks inside quotes", function () {
+  assert.strictEqual(detectarSalto("a,\"x\r\ny\"\r\nb"), "CRLF");
+  assert.strictEqual(detectarSalto("a,\"x\ny\"\r\nb"), "CRLF");
+});
+
+test("detectarSalto is not confused by escaped quotes", function () {
+  assert.strictEqual(detectarSalto("a,\"x\"\"y\"\r\nb"), "CRLF");
+  assert.strictEqual(detectarSalto("a,\"x\"\"y\"\nb"), "LF");
+});
+
+test("escanearSaltos returns position and type of the breaks outside quotes", function () {
+  assert.deepStrictEqual(escanearSaltos("a\r\nb\nc"), [
+    { posicion: 1, tipo: "CRLF" },
+    { posicion: 4, tipo: "LF" },
+  ]);
+});
+
+test("escanearSaltos ignores a lone carriage return", function () {
+  assert.deepStrictEqual(escanearSaltos("a\rb\n"), [{ posicion: 3, tipo: "LF" }]);
+});
+
+test("normalizarSaltos changes the CRLF outside quotes to LF", function () {
+  assert.strictEqual(normalizarSaltos("a\r\nb"), "a\nb");
+  assert.strictEqual(normalizarSaltos("a\r\nb\nc"), "a\nb\nc");
+});
+
+test("normalizarSaltos keeps the CRLF inside quotes", function () {
+  assert.strictEqual(normalizarSaltos("a,\"x\r\ny\""), "a,\"x\r\ny\"");
+});
+
+test("normalizarSaltos keeps the LF breaks as they are", function () {
+  assert.strictEqual(normalizarSaltos("a\nb"), "a\nb");
+});
+
+test("normalizarSaltos changes the CRLF outside quotes and keeps the inner one", function () {
+  assert.strictEqual(normalizarSaltos("a,\"x\r\ny\"\r\nb"), "a,\"x\r\ny\"\nb");
+});
+
+test("normalizarSaltos keeps the inner CRLF when there is an escaped quote", function () {
+  assert.strictEqual(normalizarSaltos("a,\"x\"\"\r\ny\"\r\nb"), "a,\"x\"\"\r\ny\"\nb");
+});
+
+test("escanearSaltos does not count the break inside quotes", function () {
+  assert.deepStrictEqual(escanearSaltos("\"a\nb\"\nc"), [{ posicion: 5, tipo: "LF" }]);
+});
