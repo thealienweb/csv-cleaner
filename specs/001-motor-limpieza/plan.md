@@ -7,7 +7,7 @@ Estado: aprobado. Spec: specs/001-motor-limpieza/spec.md (aprobada).
   `rows`, `delimiter`, `errors`, `newline`, `hasBom` y `endsWithNewline`.
   `parseCsvFile(file)` mantiene el límite de 10 MB, lee `file.arrayBuffer()` y
   llama a `parsearTexto`; devuelve la Promise (`resolve` y `reject`) que
-  `app.js` usa con `.then` y `.catch`. `decodificarBytes` vive aquí.
+  `app.js` usa con `.then` y `.catch`. `decodificarBytes` está en `cleaner.js`.
 - `js/cleaner.js` (rellenar): funciones puras de texto y de limpieza. Sin DOM.
 - `js/exporter.js` (rellenar): construye el texto de salida y el nombre nuevo.
 - `js/app.js` (modificar): pinta los contadores, lanza la descarga y muestra

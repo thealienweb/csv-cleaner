@@ -23,7 +23,7 @@ Estado: aprobado. Spec y plan aprobados.
   - Hecho cuando: `node --test` en verde con tests de `tieneBom`,
     `terminaEnSalto` y `decodificarBytes` (bytes EF BB BF más "a,b" empiezan
     por BOM); `node --check js/cleaner.js` sin errores.
-- [ ] **T5. Parser.** RF-6, RF-7, RF-9, RF-13, RF-15, RF-17
+- [x] **T5. Parser.** RF-6, RF-7, RF-9, RF-13, RF-15, RF-17
   - Archivos: tests/parser.test.js, js/parser.js.
   - Hecho cuando: `node --test` en verde con tests de líneas vacías,
     separador detectado (y coma si hay una sola columna), BOM fuera del
