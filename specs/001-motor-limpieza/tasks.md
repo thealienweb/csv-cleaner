@@ -29,7 +29,7 @@ Estado: aprobado. Spec y plan aprobados.
     separador detectado (y coma si hay una sola columna), BOM fuera del
     primer encabezado, MissingQuotes, texto `\r\n\r\n`, 0 bytes y solo BOM
     con RF-15, y CRLF más LF; `node --check js/parser.js` sin errores.
-- [ ] **T6. nombreExportado.** RF-10, RF-11, RF-14
+- [x] **T6. nombreExportado.** RF-10, RF-11, RF-14
   - Archivos: tests/exporter.test.js, js/exporter.js.
   - Hecho cuando: `node --test` en verde con tests de `.csv`, `.CSV`, sin
     extensión y `datos_cleaned`; `node --check js/exporter.js` sin errores.
