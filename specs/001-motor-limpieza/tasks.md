@@ -33,7 +33,7 @@ Estado: aprobado. Spec y plan aprobados.
   - Archivos: tests/exporter.test.js, js/exporter.js.
   - Hecho cuando: `node --test` en verde con tests de `.csv`, `.CSV`, sin
     extensión y `datos_cleaned`; `node --check js/exporter.js` sin errores.
-- [ ] **T7. textoExportado.** RF-7, RF-8, RF-9, RF-12, RF-18
+- [x] **T7. textoExportado.** RF-7, RF-8, RF-9, RF-12, RF-18
   - Archivos: tests/exporter.test.js, js/exporter.js.
   - Hecho cuando: `node --test` en verde con tests de separador (coma,
     punto y coma y tabulador), CRLF y LF, BOM sí y no, salto final sí y no,

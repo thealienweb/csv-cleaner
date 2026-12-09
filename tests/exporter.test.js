@@ -7,6 +7,8 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 
+global.Papa = require("../js/vendor/papaparse.min.js");
+
 const exporterPath = path.join(__dirname, "..", "js", "exporter.js");
 const exporterSource = fs.readFileSync(exporterPath, "utf8");
 
@@ -53,4 +55,64 @@ test("nombreExportado never returns the original name (RF-11)", function () {
 
 test("nombreExportado keeps other extensions and adds _cleaned.csv", function () {
   assert.strictEqual(nombreExportado("datos.txt"), "datos.txt_cleaned.csv");
+});
+
+test("textoExportado uses comma separator", function () {
+  const result = textoExportado(["a", "b"], [["1", "2"]], ",", "LF", false, false);
+  assert.strictEqual(result, "a,b\n1,2");
+});
+
+test("textoExportado uses semicolon separator", function () {
+  const result = textoExportado(["a", "b"], [["1", "2"]], ";", "LF", false, false);
+  assert.strictEqual(result, "a;b\n1;2");
+});
+
+test("textoExportado uses tab separator", function () {
+  const result = textoExportado(["a", "b"], [["1", "2"]], "\t", "LF", false, false);
+  assert.strictEqual(result, "a\tb\n1\t2");
+});
+
+test("textoExportado uses CRLF line breaks", function () {
+  const result = textoExportado(["a", "b"], [["1", "2"], ["3", "4"]], ",", "CRLF", false, false);
+  assert.strictEqual(result, "a,b\r\n1,2\r\n3,4");
+});
+
+test("textoExportado uses LF line breaks", function () {
+  const result = textoExportado(["a", "b"], [["1", "2"], ["3", "4"]], ",", "LF", false, false);
+  assert.strictEqual(result, "a,b\n1,2\n3,4");
+});
+
+test("textoExportado adds BOM when hasBom is true", function () {
+  const result = textoExportado(["a", "b"], [["1", "2"]], ",", "LF", true, false);
+  assert.strictEqual(result, "\uFEFFa,b\n1,2");
+});
+
+test("textoExportado omits BOM when hasBom is false", function () {
+  const result = textoExportado(["a", "b"], [["1", "2"]], ",", "LF", false, false);
+  assert.strictEqual(result, "a,b\n1,2");
+});
+
+test("textoExportado adds trailing newline when endsWithNewline is true", function () {
+  const result = textoExportado(["a", "b"], [["1", "2"]], ",", "LF", false, true);
+  assert.strictEqual(result, "a,b\n1,2\n");
+});
+
+test("textoExportado omits trailing newline when endsWithNewline is false", function () {
+  const result = textoExportado(["a", "b"], [["1", "2"]], ",", "LF", false, false);
+  assert.strictEqual(result, "a,b\n1,2");
+});
+
+test("textoExportado preserves inner CRLF in quoted field when exporting with CRLF", function () {
+  const result = textoExportado(["a", "b"], [["x\r\ny", "2"]], ",", "CRLF", false, false);
+  assert.strictEqual(result, "a,b\r\n\"x\r\ny\",2");
+});
+
+test("textoExportado preserves inner LF in quoted field when exporting with LF", function () {
+  const result = textoExportado(["a", "b"], [["x\ny", "2"]], ",", "LF", false, false);
+  assert.strictEqual(result, "a,b\n\"x\ny\",2");
+});
+
+test("textoExportado keeps rows with different column counts (RF-12)", function () {
+  const result = textoExportado(["h"], [["a", "b"], ["a", "b", ""]], ",", "LF", false, false);
+  assert.strictEqual(result, "h\na,b\na,b,");
 });

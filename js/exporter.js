@@ -16,3 +16,37 @@ function nombreExportado(nombreOriginal) {
   }
   return base + "_cleaned.csv";
 }
+
+/**
+ * Build the final CSV text from headers and rows.
+ * Uses Papa.unparse with the given delimiter and newline.
+ * Adds BOM and trailing newline as specified (RF-7, RF-8, RF-9, RF-12, RF-18).
+ * @param {string[]} headers - Header row.
+ * @param {string[][]} filas - Data rows.
+ * @param {string} separador - Field delimiter (comma, semicolon, tab).
+ * @param {string} newline - "CRLF" or "LF" (or "none" -> LF).
+ * @param {boolean} hasBom - Whether to prepend BOM.
+ * @param {boolean} endsWithNewline - Whether to append a final newline.
+ * @returns {string} The complete CSV text.
+ */
+function textoExportado(headers, filas, separador, newline, hasBom, endsWithNewline) {
+  const data = [headers].concat(filas);
+
+  const nl = newline === "CRLF" ? "\r\n" : "\n";
+
+  let csv = Papa.unparse(data, {
+    delimiter: separador,
+    newline: nl,
+    escapeFormulae: false,
+  });
+
+  if (hasBom) {
+    csv = "\uFEFF" + csv;
+  }
+
+  if (endsWithNewline) {
+    csv += nl;
+  }
+
+  return csv;
+}
