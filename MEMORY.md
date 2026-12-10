@@ -42,6 +42,6 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas.
 
 ## Próximos pasos
 - Fase 6: implementar T8 a T10 de specs/001-motor-limpieza/tasks.md.
-- Modelo gratuito de Pi: nvidia/nemotron-3-ultra-550b-a55b:free (los :free rotan; si falla, buscar otro).
+- Agente actual: OpenCode (en Ubuntu/proot, atajo csv) con DeepSeek V4.1 Flash Free. Pi dejó de conectar con OpenRouter.
 - Un archivo de solo saltos de línea cuenta como vacío (RF-15).
 - Pendiente: la comilla suelta dentro de un campo (ejemplo: 5" tubo) no está probada; riesgo anotado en plan.md.
