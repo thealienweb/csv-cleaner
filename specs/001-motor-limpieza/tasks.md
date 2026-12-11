@@ -38,7 +38,7 @@ Estado: aprobado. Spec y plan aprobados.
   - Hecho cuando: `node --test` en verde con tests de separador (coma,
     punto y coma y tabulador), CRLF y LF, BOM sí y no, salto final sí y no,
     y salto dentro de comillas; `node --check js/exporter.js` sin errores.
-- [ ] **T8. index.html.** RF-16
+- [x] **T8. index.html.** RF-16
   - Archivos: index.html.
   - Hecho cuando: `grep` encuentra `js/cleaner.js` y `js/exporter.js` en
     `index.html`, `cleaner.js` va antes que `parser.js`, los cuatro `li` de

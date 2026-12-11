@@ -24,7 +24,8 @@ function nombreExportado(nombreOriginal) {
  * @param {string[]} headers - Header row.
  * @param {string[][]} filas - Data rows.
  * @param {string} separador - Field delimiter (comma, semicolon, tab).
- * @param {string} newline - "CRLF" or "LF" (or "none" -> LF).
+ * @param {string} newline - "CRLF", "LF", "mixed" (mixed line breaks) or
+ *   "none" (no line breaks); "mixed" and "none" are exported with LF.
  * @param {boolean} hasBom - Whether to prepend BOM.
  * @param {boolean} endsWithNewline - Whether to append a final newline.
  * @returns {string} The complete CSV text.

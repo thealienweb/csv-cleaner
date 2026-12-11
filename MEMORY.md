@@ -10,6 +10,7 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas.
   BOM en js/cleaner.js; `parsearTexto` y `parseCsvFile` en js/parser.js;
   `nombreExportado` y `textoExportado` en js/exporter.js).
 - T7 reforzada: 5 tests nuevos en tests/exporter.test.js (83 en total).
+- T8 hecha: index.html con ids en los 4 contadores y scripts cleaner/parser/exporter cargados.
 
 ## Decisiones (y por qué)
 - Se conservan BOM, separador y saltos de línea del original (RF-7, 8, 9, 18);
