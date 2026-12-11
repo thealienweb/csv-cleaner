@@ -116,3 +116,28 @@ test("textoExportado keeps rows with different column counts (RF-12)", function 
   const result = textoExportado(["h"], [["a", "b"], ["a", "b", ""]], ",", "LF", false, false);
   assert.strictEqual(result, "h\na,b\na,b,");
 });
+
+test("textoExportado preserves inner LF in quoted field when exporting with CRLF", function () {
+  const result = textoExportado(["a", "b"], [["x\ny", "2"]], ",", "CRLF", false, false);
+  assert.strictEqual(result, "a,b\r\n\"x\ny\",2");
+});
+
+test("textoExportado adds trailing newline with CRLF when endsWithNewline is true", function () {
+  const result = textoExportado(["a", "b"], [["1", "2"]], ",", "CRLF", false, true);
+  assert.strictEqual(result, "a,b\r\n1,2\r\n");
+});
+
+test("textoExportado treats newline mixed as LF", function () {
+  const result = textoExportado(["a", "b"], [["1", "2"]], ",", "mixed", false, true);
+  assert.strictEqual(result, "a,b\n1,2\n");
+});
+
+test("textoExportado treats newline none as LF", function () {
+  const result = textoExportado(["a", "b"], [["1", "2"]], ",", "none", false, true);
+  assert.strictEqual(result, "a,b\n1,2\n");
+});
+
+test("textoExportado keeps a row shorter than the header (RF-12)", function () {
+  const result = textoExportado(["a", "b", "c"], [["1", "2"]], ",", "LF", false, false);
+  assert.strictEqual(result, "a,b,c\n1,2");
+});
