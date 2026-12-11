@@ -9,8 +9,9 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas.
   tests/parser.test.js, tests/exporter.test.js; `trimCell`, `limpiar`, saltos y
   BOM en js/cleaner.js; `parsearTexto` y `parseCsvFile` en js/parser.js;
   `nombreExportado` y `textoExportado` en js/exporter.js).
-- T7 reforzada: 5 tests nuevos en tests/exporter.test.js (83 en total).
-- T8 hecha: index.html con ids en los 4 contadores y scripts cleaner/parser/exporter cargados.
+- T7 reforzada (83 tests); T8 hecha: index.html con ids y scripts cargados.
+- T9 hecha en código: app.js limpia, contadores, descarga y reseteo; falta
+  prueba manual.
 
 ## Decisiones (y por qué)
 - Se conservan BOM, separador y saltos de línea del original (RF-7, 8, 9, 18);
@@ -26,10 +27,11 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas.
   porque `trim()` quita también saltos de línea.
 - `recortadas` cuenta también las celdas de filas descartadas por duplicadas, y
   `limpiar` no modifica los arrays recibidos.
-- `parsearTexto` es pura y usa el valor que devuelve `Papa.parse`;
-  `parseCsvFile` lee bytes con `file.arrayBuffer()` y mantiene la Promise.
-- Cargar los archivos del navegador con `eval` en el nivel superior del test
-  funciona (comprobado); plan B: `vm`; funciones con `function nombre()`.
+- `parsearTexto` es pura; `parseCsvFile` lee con `file.arrayBuffer()`.
+- Cargar los js del navegador con `eval` en el nivel superior del test funciona.
+- T9: botones clean/choose-another en preview porque antes no había forma de
+  lanzar la limpieza; `cleanedText` al limpiar; volver lleva a initial; error genérico inventado (revisar).
+- Un archivo vacío, solo con BOM o solo con saltos de línea muestra "This file is empty." y no genera descarga (RF-15).
 
 ## Aprendizajes y errores a evitar
 - Un commit dejó spec.md en una versión antigua: revisar git status --short y
@@ -43,7 +45,6 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas.
   archivo cambió antes de repetir.
 
 ## Próximos pasos
-- Fase 6: implementar T8 a T10 de specs/001-motor-limpieza/tasks.md.
+- T9: prueba manual (duplicados, espacios, BOM, contadores y nombre); T10: móvil.
 - Agente actual: OpenCode (en Ubuntu/proot, atajo csv) con DeepSeek V4.1 Flash Free. Pi dejó de conectar con OpenRouter.
-- Un archivo de solo saltos de línea cuenta como vacío (RF-15).
 - Pendiente: la comilla suelta dentro de un campo (ejemplo: 5" tubo) no está probada; riesgo anotado en plan.md.

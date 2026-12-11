@@ -95,8 +95,14 @@ fileInput.addEventListener("change", function () {
   // Empty the input so choosing the same file again fires "change".
   fileInput.value = "";
 
+  originalFile = file;
+  parsedData = null;
+  cleanedText = null;
+
   parseCsvFile(file)
     .then(function (result) {
+      parsedData = result;
+      cleanedText = null;
       document.getElementById("file-name").textContent = file.name;
       document.getElementById("file-size").textContent = formatFileSize(file.size);
       buildPreviewTable(
@@ -107,6 +113,9 @@ fileInput.addEventListener("change", function () {
       showState("preview");
     })
     .catch(function (error) {
+      originalFile = null;
+      parsedData = null;
+      cleanedText = null;
       document.getElementById("error-message").textContent = error.message;
       showState("error");
     });
@@ -116,3 +125,74 @@ fileInput.addEventListener("change", function () {
 document.getElementById("try-again-button").addEventListener("click", function () {
   showState("initial");
 });
+
+// ---------------------------------------------------------------------------
+// Cleaning, results and download
+// ---------------------------------------------------------------------------
+
+let originalFile = null;
+let parsedData = null;
+let cleanedText = null;
+
+document.getElementById("clean-button").addEventListener("click", function () {
+  showState("processing");
+
+  // Let the browser paint the processing state before doing the work.
+  setTimeout(function () {
+    try {
+      const cleaned = limpiar(parsedData.headers, parsedData.rows);
+
+      cleanedText = textoExportado(
+        cleaned.headers,
+        cleaned.filas,
+        parsedData.delimiter,
+        parsedData.newline,
+        parsedData.hasBom,
+        parsedData.endsWithNewline
+      );
+
+      document.getElementById("result-rows-before").textContent =
+        "Rows before: " + cleaned.antes;
+      document.getElementById("result-rows-after").textContent =
+        "Rows after: " + cleaned.despues;
+      document.getElementById("result-duplicates-removed").textContent =
+        "Duplicates removed: " + cleaned.duplicados;
+      document.getElementById("result-cells-trimmed").textContent =
+        "Cells trimmed: " + cleaned.recortadas;
+
+      showState("results");
+    } catch (error) {
+      document.getElementById("error-message").textContent =
+        "This is an unexpected error. Nothing was changed.";
+      cleanedText = null;
+      showState("error");
+    }
+  }, 0);
+});
+
+document.getElementById("download-button").addEventListener("click", function () {
+  if (cleanedText === null) {
+    return;
+  }
+
+  const blob = new Blob([cleanedText], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = nombreExportado(originalFile.name);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+});
+
+// Both "go back" buttons clear the stored file and return to the start.
+function resetToInitial() {
+  originalFile = null;
+  parsedData = null;
+  cleanedText = null;
+  showState("initial");
+}
+
+document.getElementById("choose-another-button").addEventListener("click", resetToInitial);
+document.getElementById("clean-another-button").addEventListener("click", resetToInitial);

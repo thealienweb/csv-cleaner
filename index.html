@@ -23,8 +23,6 @@
     <!-- State 2: file chosen, ready to clean -->
     <section id="state-selected" hidden>
       <p>Selected file: <span id="file-name">sample.csv</span> (<span id="file-size">12 KB</span>)</p>
-      <button id="clean-button" type="button">Clean CSV</button>
-      <button id="choose-another-button" type="button" class="secondary">Choose another file</button>
     </section>
 
     <!-- State 3: preview of the first rows of the file -->
@@ -58,6 +56,8 @@
           </tbody>
         </table>
       </div>
+      <button id="clean-button" type="button">Clean CSV</button>
+      <button id="choose-another-button" type="button" class="secondary">Choose another file</button>
     </section>
 
     <!-- State 4: cleaning is running -->

@@ -43,8 +43,8 @@ Estado: aprobado. Spec y plan aprobados.
   - Hecho cuando: `grep` encuentra `js/cleaner.js` y `js/exporter.js` en
     `index.html`, `cleaner.js` va antes que `parser.js`, los cuatro `li` de
     `state-results` llevan id y no queda ningún número de ejemplo en ese bloque.
-- [ ] **T9. app.js.** RF-10, RF-11, RF-13, RF-15, RF-16
-  - Archivos: js/app.js.
+- [x] **T9. app.js.** RF-10, RF-11, RF-13, RF-15, RF-16
+  - Archivos: js/app.js, index.html.
   - Hecho cuando: `node --check js/app.js` sin errores y prueba a mano con un
     CSV con duplicados, espacios y BOM: los cuatro contadores coinciden con lo
     esperado y la descarga usa el nombre nuevo; un CSV con comillas sin cerrar
